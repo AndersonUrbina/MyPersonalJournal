@@ -2,7 +2,7 @@
 
 A simple personal journal app built with ASP.NET Core MVC and SQLite. It lets users write, save, edit, and delete journal entries, with the option to upload images.
 
-## Features
+## Features 
 
 - Create, edit, view, and delete journal entries.
 - Upload JPG and PNG images (under 2 MB).
