@@ -1,0 +1,27 @@
+@model JournalEntryFormModel
+<div asp-validation-summary="ModelOnly" class="validation-summary" role="alert"></div>
+<input asp-for="Id" type="hidden" />
+<div class="field">
+    <label asp-for="Title"></label>
+    <input asp-for="Title" />
+    <span asp-validation-for="Title" class="field-error"></span>
+</div>
+<div class="field">
+    <label asp-for="EntryDate"></label>
+    <input asp-for="EntryDate" type="date" />
+    <span asp-validation-for="EntryDate" class="field-error"></span>
+</div>
+<div class="field">
+    <label asp-for="Content"></label>
+    <textarea asp-for="Content" rows="9"></textarea>
+    <span asp-validation-for="Content" class="field-error"></span>
+</div>
+<div class="field">
+    <label for="Image">Attach an image (JPG or PNG, under 2 MB)</label>
+    <input asp-for="Image" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" />
+    <span asp-validation-for="Image" class="field-error"></span>
+    @if (!string.IsNullOrWhiteSpace(Model.ExistingImagePath))
+    {
+        <p class="muted">Current image: <a href="@Model.ExistingImagePath" target="_blank" rel="noopener">View image</a></p>
+    }
+</div>

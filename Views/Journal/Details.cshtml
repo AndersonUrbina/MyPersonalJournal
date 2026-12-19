@@ -1,0 +1,17 @@
+@model JournalEntry
+@{
+    ViewData["Title"] = Model.Title;
+}
+<article class="detail-card">
+    <p class="eyebrow">@Model.EntryDate.ToString("MMMM d, yyyy")</p>
+    <h1>@Model.Title</h1>
+    @if (!string.IsNullOrWhiteSpace(Model.ImagePath))
+    {
+        <img class="journal-image" src="@Model.ImagePath" alt="Image attached to @Model.Title" />
+    }
+    <div class="entry-content">@Model.Content</div>
+    <div class="form-actions">
+        <a class="button" asp-action="Edit" asp-route-id="@Model.Id">Edit entry</a>
+        <a class="button secondary" asp-action="Index">Back to entries</a>
+    </div>
+</article>

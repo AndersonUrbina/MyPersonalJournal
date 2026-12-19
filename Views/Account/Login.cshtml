@@ -1,0 +1,22 @@
+@{
+    ViewData["Title"] = "Login";
+}
+<div class="form-card login-card">
+    <p class="eyebrow">WELCOME BACK</p>
+    <h1>Sign in to your journal</h1>
+    <p class="muted">Your personal space is waiting.</p>
+    @if (ViewBag.Error != null)
+    {
+        <div class="validation-summary" role="alert">@ViewBag.Error</div>
+    }
+    <form asp-action="Login" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" required />
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required />
+        <button class="button full-width" type="submit">Log in</button>
+    </form>
+    <p class="small muted">Demo credentials are listed in the README.</p>
+</div>

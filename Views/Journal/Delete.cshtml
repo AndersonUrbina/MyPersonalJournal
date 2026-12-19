@@ -1,0 +1,16 @@
+@model JournalEntry
+@{
+    ViewData["Title"] = "Delete entry";
+}
+<div class="form-card">
+    <p class="eyebrow">PLEASE CONFIRM</p>
+    <h1>Delete this entry?</h1>
+    <p>Are you sure you want to delete <strong>@Model.Title</strong>? This cannot be undone.</p>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        @Html.AntiForgeryToken()
+        <div class="form-actions">
+            <button class="button danger" type="submit">Delete entry</button>
+            <a class="button secondary" asp-action="Index">Keep entry</a>
+        </div>
+    </form>
+</div>

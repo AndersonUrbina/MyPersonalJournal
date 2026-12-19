@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@(ViewData["Title"] == null ? "My Personal Journal" : ViewData["Title"] + " | My Personal Journal")</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" asp-controller="Journal" asp-action="Index">My Personal Journal</a>
+    <nav aria-label="Main navigation">
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a asp-controller="Journal" asp-action="Index">Entries</a>
+            <a asp-page="/Admin/Index">Dashboard</a>
+            <form asp-controller="Account" asp-action="Logout" method="post" class="nav-form">
+                <button type="submit" class="link-button">Log out</button>
+            </form>
+        }
+        else
+        {
+            <a asp-controller="Account" asp-action="Login">Log in</a>
+        }
+    </nav>
+</header>
+<main class="container">
+    @RenderBody()
+</main>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

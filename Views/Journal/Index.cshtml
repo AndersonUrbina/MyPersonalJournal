@@ -1,0 +1,48 @@
+@model IEnumerable<JournalEntry>
+@inject IConfiguration Configuration
+@{
+    ViewData["Title"] = "Journal entries";
+    var siteName = Configuration["SiteSettings:SiteName"] ?? "My Personal Journal";
+    var showPrompt = bool.TryParse(Configuration["FeatureFlags:ShowWritingPrompt"], out var enabled) && enabled;
+}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">@(siteName.ToUpperInvariant())</p>
+        <h1>Your journal</h1>
+        <p class="muted">Small moments are worth remembering.</p>
+    </div>
+    <a class="button" asp-action="Create">+ New entry</a>
+</section>
+@if (showPrompt)
+{
+    <aside class="prompt" aria-label="Writing prompt">
+        <strong>A little writing prompt</strong>
+        <span>What is one thing that made you smile today?</span>
+    </aside>
+}
+@if (!Model.Any())
+{
+    <section class="empty-state">
+        <h2>Your story starts here.</h2>
+        <p class="muted">Write your first journal entry whenever you are ready.</p>
+        <a class="button" asp-action="Create">Create an entry</a>
+    </section>
+}
+else
+{
+    <div class="entry-list">
+    @foreach (var entry in Model)
+    {
+        <article class="entry-card">
+            <div class="entry-date">@entry.EntryDate.ToString("MMMM d, yyyy")</div>
+            <h2><a asp-action="Details" asp-route-id="@entry.Id">@entry.Title</a></h2>
+            <p>@(entry.Content.Length > 220 ? entry.Content[..220] + "…" : entry.Content)</p>
+            <div class="entry-actions">
+                <a asp-action="Details" asp-route-id="@entry.Id">Read</a>
+                <a asp-action="Edit" asp-route-id="@entry.Id">Edit</a>
+                <a asp-action="Delete" asp-route-id="@entry.Id">Delete</a>
+            </div>
+        </article>
+    }
+    </div>
+}

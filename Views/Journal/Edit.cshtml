@@ -1,0 +1,15 @@
+@model JournalEntryFormModel
+@{
+    ViewData["Title"] = "Edit entry";
+}
+<section class="page-heading"><div><p class="eyebrow">MAKE A CHANGE</p><h1>Edit journal entry</h1></div></section>
+<div class="form-card">
+    <form asp-action="Edit" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+        <partial name="_EntryForm" model="Model" />
+        <div class="form-actions">
+            <button class="button" type="submit">Save changes</button>
+            <a class="button secondary" asp-action="Index">Cancel</a>
+        </div>
+    </form>
+</div>

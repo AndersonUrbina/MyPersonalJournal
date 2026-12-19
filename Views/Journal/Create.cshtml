@@ -1,0 +1,17 @@
+@model JournalEntryFormModel
+@{
+    ViewData["Title"] = "New entry";
+}
+<section class="page-heading">
+    <div><p class="eyebrow">MAKE A NOTE OF IT</p><h1>New journal entry</h1></div>
+</section>
+<div class="form-card">
+    <form asp-action="Create" method="post" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+        <partial name="_EntryForm" model="Model" />
+        <div class="form-actions">
+            <button class="button" type="submit">Save entry</button>
+            <a class="button secondary" asp-action="Index">Cancel</a>
+        </div>
+    </form>
+</div>

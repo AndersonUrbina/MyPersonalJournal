@@ -1,0 +1,31 @@
+@page
+@model MyPersonalJournal.Pages.Admin.IndexModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">YOUR PRIVATE SPACE</p>
+        <h1>Dashboard</h1>
+        <p class="muted">A quick look at your journal.</p>
+    </div>
+</section>
+<div class="stats-card">
+    <span class="stat-number">@Model.EntryCount</span>
+    <span class="muted">journal @(Model.EntryCount == 1 ? "entry" : "entries") saved</span>
+</div>
+<section class="panel">
+    <h2>Latest entry</h2>
+    @if (Model.LatestEntry == null)
+    {
+        <p class="muted">You have not written an entry yet.</p>
+        <a class="button" asp-controller="Journal" asp-action="Create">Write your first entry</a>
+    }
+    else
+    {
+        <h3>@Model.LatestEntry.Title</h3>
+        <p class="muted">@Model.LatestEntry.EntryDate.ToString("MMMM d, yyyy")</p>
+        <p>@(Model.LatestEntry.Content.Length > 180 ? Model.LatestEntry.Content[..180] + "…" : Model.LatestEntry.Content)</p>
+        <a asp-controller="Journal" asp-action="Details" asp-route-id="@Model.LatestEntry.Id">Read entry</a>
+    }
+</section>
