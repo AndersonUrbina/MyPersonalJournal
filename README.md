@@ -37,7 +37,7 @@ A simple personal journal app built with ASP.NET Core MVC and SQLite. It lets us
 - Images must be smaller than 2 MB.
 - Uploaded images are stored in `wwwroot/uploads/`.
 
-## Screenshots
+## Screenshot
 <img src="screenshots/main-page.png" alt="Main page">   
 
 Built as a personal project to practice ASP.NET Core, C#, database management, authentication, and file uploads.
